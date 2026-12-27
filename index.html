@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faiths of Aeterno quiz</title>
+<meta name="description" content="Fifteen questions to find the faith your Aeterno character would keep, and the god, spirit or house that answers.">
+<meta property="og:title" content="What do you believe in, when nobody is watching?">
+<meta property="og:description" content="Fifteen questions to find the faith your Aeterno character would keep.">
+<meta property="og:image" content="https://pauldepew.github.io/Faiths-of-Aeterno/images/share.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Goudy+Bookletter+1911&display=swap">
+<style>
+/* One dark theme: soft charcoal, lit by the colors of each faith. --a and --b follow the player's leanings. */
+:root,:root[data-theme]{color-scheme:dark;--bg:#212024;--card:#2c2b31;--ink:#f0ece4;--soft:#c0bac2;--line:#625e6b;--act:#a8e4e8;--a:#4fa3cc;--b:#e07fae;--rain:linear-gradient(90deg,#e2624f,#e39a5c,#f6dfa8,#4db8b0,#4fa3cc,#a793d3,#e07fae)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Alegreya Sans",Candara,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Goudy Bookletter 1911","Goudy Old Style",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(27px,4vw,36px)}h3{font-size:23px}
+p{margin:0;max-width:62ch}main{position:relative}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+[hidden]{display:none!important}
+button{font:700 18px/1.2 "Alegreya Sans",Candara,sans-serif;min-height:48px;padding:12px 24px;border-radius:8px;border:2px solid var(--act);background:var(--bg);color:var(--act);cursor:pointer;transition:transform .15s,filter .15s}
+button.main{background:var(--act);color:#1c2326}
+button:hover{filter:brightness(1.1);transform:translateY(-2px)}button:active{transform:none}
+button[aria-disabled=true]{opacity:.5;cursor:not-allowed;transform:none}
+input,textarea{font:inherit;width:100%;padding:12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}h1:focus,h2:focus{outline:none}
+svg,img{display:block;width:100%;height:auto}.small{font-size:16px}
+/* Drifting light */
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#sky i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;opacity:.2;will-change:transform}
+#sky i:nth-child(1){left:-35vmax;top:-40vmax;background:radial-gradient(closest-side,var(--a),transparent);animation:d1 26s ease-in-out infinite alternate}
+#sky i:nth-child(2){right:-35vmax;bottom:-45vmax;background:radial-gradient(closest-side,var(--b),transparent);animation:d2 32s ease-in-out infinite alternate}
+#sky canvas{position:absolute;inset:0;width:100%;height:100%}
+@keyframes d1{to{transform:translate(22vmax,14vmax) scale(1.15)}}@keyframes d2{to{transform:translate(-24vmax,-12vmax) scale(1.1)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.25)}}
+@keyframes draw{from{stroke-dashoffset:1}}@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}@keyframes centre{from{left:50%}}
+@keyframes pulse{50%{stroke-width:30;opacity:.55}}
+@keyframes lit{0%,16%,100%{opacity:0}8%{opacity:.6}}
+@property --r{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes orbit{to{--r:calc(var(--s) + 360deg)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes glow{50%{opacity:.55;transform:scale(1.06)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.rise>*{animation:rise .6s both}.rise>:nth-child(2){animation-delay:.08s}.rise>:nth-child(3){animation-delay:.16s}.rise>:nth-child(4){animation-delay:.24s}.rise>:nth-child(5){animation-delay:.32s}.rise>:nth-child(6){animation-delay:.4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--act)}select{font:inherit;width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"><i></i><i></i><canvas id="motes"></canvas></div>
+<main>
+
+<style>
+#intro{min-height:100vh;display:grid;align-items:center}
+#intro .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center;width:100%}
+#intro .txt{display:grid;gap:18px;justify-items:start}
+#intro label{font-weight:700}#intro .field{width:100%;max-width:400px;display:grid;gap:4px}#intro .field .small{color:var(--soft)}#intro .field{align-content:start}#intro h1{font-size:clamp(34px,4.6vw,52px)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:100%}@media(max-width:680px){.pair{grid-template-columns:minmax(0,1fr)}}
+.faces{position:relative;aspect-ratio:1;width:100%;container-type:inline-size}
+/* Emblems circle a large one, like the wheel on the primer's cover. */
+.faces i{--s:calc(var(--i)*24deg);--r:var(--s);position:absolute;left:50%;top:50%;width:15cqw;height:15cqw;margin:-7.5cqw;transform:rotate(var(--r)) translateY(-41.5cqw) rotate(calc(var(--r)*-1));animation:orbit var(--turn,150s) linear infinite}
+.faces i b{display:block;width:100%;height:100%;border-radius:50%;background-size:cover;filter:brightness(.78) saturate(.8);transition:filter .5s,transform .5s,box-shadow .5s,opacity .5s}
+.faces i.lit b{filter:none;transform:scale(1.14);box-shadow:0 0 0 .6cqw var(--c),0 0 6cqw var(--c)}
+.faces i.out b{filter:brightness(.25) grayscale(1);transform:scale(.55);opacity:.7}
+.faces .big{position:absolute;inset:22%;border-radius:50%;transition:box-shadow .7s;box-shadow:0 0 14cqw -2cqw var(--c)}
+.faces .big img{position:absolute;inset:0;opacity:0;transform:scale(.92);transition:opacity .7s,transform .7s}.faces .big img.on{opacity:1;transform:none}
+.faces .big span{position:absolute;top:100%;left:50%;translate:-50% -20%;width:max-content;max-width:64cqw;padding:3px 14px;border-radius:20px;text-align:center;font-weight:700;font-size:clamp(15px,1.5vw,18px);background:#17161ae8;line-height:1.3}.faces .big span:empty{display:none}
+@media(max-width:680px){#intro .in{grid-template-columns:minmax(0,1fr)}#intro{align-items:start}}
+</style>
+<section id="intro" class="band"><div class="in">
+  <div class="txt rise">
+    <h1 id="t-intro" tabindex="-1">What do you believe in, when nobody is watching?</h1>
+    <p>Aeterno has many faiths, and none of them is the one true religion. Fifteen questions will find the one your character would keep, and the god, great spirit, dragon or house they would answer to.</p>
+    <p>There are no right answers. Answer as the character you want to play, or as yourself. It takes about five minutes, and the questions change each time.</p>
+    <div class="field"><label for="who">Character name (optional)</label><input id="who" maxlength="60" autocomplete="off"></div>
+    <div class="pair">
+    <div class="field"><label for="cul">Species or culture (optional)</label><select id="cul"></select>
+      <span class="small">Not sure? <a href="https://pauldepew.github.io/Suggested-Culture-Aeterno/">Take the culture quiz</a></span></div>
+    <div class="field"><label for="aff">Aether affinity (optional)</label><select id="aff"></select>
+      <span class="small">Not sure? <a href="https://pauldepew.github.io/Aether-Affinity/">Take the Aether Affinity quiz</a></span></div>
+    </div>
+    <p class="small" style="color:var(--soft)">Each of these gives a small push toward faiths that suit it. Your answers matter more.</p>
+    <button class="main" id="start">Find my faith</button>
+  </div>
+  <div class="faces" id="faces" role="img" aria-label="The emblems of the faiths of Aeterno, circling slowly"></div>
+</div></section>
+
+<style>
+#quiz .in{max-width:760px}
+.prog{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:16px;font-weight:500}
+.track{height:8px;border-radius:4px;background:#403e47;margin:8px 0 clamp(24px,4vw,40px);overflow:hidden}
+.track i{display:block;height:100%;background:var(--rain);clip-path:inset(0 100% 0 0);transition:clip-path .6s cubic-bezier(.2,.8,.2,1)}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:22px}
+#hint{color:var(--soft);margin:-10px 0 18px}
+#t-quiz.go{animation:rise .5s both}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:16px;margin-bottom:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;transition:transform .2s,border-color .2s,background .2s;animation:rise .5s both}
+.opt:nth-child(1){animation-delay:.1s}.opt:nth-child(2){animation-delay:.18s}.opt:nth-child(3){animation-delay:.26s}.opt:nth-child(4){animation-delay:.34s}.opt:nth-child(5){animation-delay:.42s}
+.opt:hover{border-color:var(--act);transform:translateX(5px)}
+.opt:has(:checked){border-color:var(--act);background:#35434a;box-shadow:inset 0 0 0 1px var(--act)}
+.opt:has(:focus-visible){outline:3px solid var(--act);outline-offset:3px}
+.opt input{flex:none;width:22px;height:22px;margin:3px 0 0;padding:0;accent-color:var(--act);outline:none}
+#quiz details{margin:6px 0 18px}summary{cursor:pointer;color:var(--act);font-weight:700;padding:10px 0;min-height:44px}
+#quiz details p{color:var(--soft);margin-bottom:8px}
+.nav{display:flex;gap:12px;justify-content:space-between}
+#need{color:#ffb3a6;font-weight:700;min-height:28px;margin-top:10px}
+</style>
+<section id="quiz" class="band" hidden><div class="in">
+  <div class="prog"><span id="count"></span><span id="stage"></span></div>
+  <div class="track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="15" id="bar"><i></i></div>
+  <form id="form">
+    <fieldset><legend><h2 id="t-quiz" tabindex="-1"></h2></legend><p id="hint">Pick the answer closest to yours. It does not have to fit perfectly.</p><div id="opts"></div></fieldset>
+    <details id="own" open><summary>Or say it in your own words (optional)</summary>
+      <p class="small" id="ownhelp">Saved with your result as character notes. It does not change your result.</p>
+      <textarea id="note" rows="2" maxlength="600" aria-label="Your answer in your own words" aria-describedby="ownhelp"></textarea>
+    </details>
+    <div class="nav"><button type="button" id="back">Back</button><button class="main" id="next">Continue</button></div>
+    <p id="need" role="alert"></p>
+  </form>
+</div></section>
+
+
+<style>
+#wait{min-height:100vh;display:grid;align-content:center;justify-items:center;gap:24px;text-align:center}
+#wait .faces{width:min(88vw,520px);--turn:26s}#wait .big img{transition-duration:.15s}#wait .faces i b{transition-duration:.3s}
+</style>
+<section id="wait" class="band" hidden><h2 id="t-wait" tabindex="-1">Something is answering</h2><div class="faces" id="spin" aria-hidden="true"></div><button id="skip">Show my result</button></section>
+
+<style>
+#res{overflow-x:clip}#res h2+p{margin-top:8px}
+#res .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+#res .txt{display:grid;gap:16px}#kin{font-weight:700;font-size:20px;color:var(--a)}
+blockquote{margin:0;padding-left:16px;border-left:3px solid var(--a);font:22px/1.35 "Goudy Bookletter 1911",Georgia,serif}blockquote footer{font:16px "Alegreya Sans",sans-serif;color:var(--soft);margin-top:4px}
+#read{font-size:20px}
+#seal{position:relative;margin:0 auto;width:100%;max-width:500px;aspect-ratio:1}
+#seal>*{position:absolute}#halo{inset:6%;border-radius:50%;background:radial-gradient(closest-side,var(--a),transparent);opacity:.8;animation:glow 6s ease-in-out infinite}
+#wheel{inset:0;animation:spin 90s linear infinite}#seal .main{inset:13%;width:74%;filter:drop-shadow(0 10px 30px #0009);animation:rise .8s .2s both}
+#seal .sub{right:1%;bottom:2%;width:36%;border-radius:50%;box-shadow:0 0 0 6px var(--bg),0 8px 24px #000a;animation:pop .6s .8s both}
+.chip{display:inline-block;padding:3px 14px;border-radius:20px;border:1.5px solid var(--c);color:var(--c);font-weight:700;font-size:16px;margin-right:8px}
+#patron{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin:18px 0 0;padding:clamp(18px,3vw,30px)}
+#patron .b{display:grid;gap:12px}#patron dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px}#patron dt{font-weight:700;color:var(--a)}#patron dd{margin:0}#patron .t{font-size:20px;color:var(--soft)}
+.mini{display:flex;gap:14px;align-items:center}.mini img{width:64px;height:64px;flex:none}.mini p{line-height:1.35}
+#asks li b{color:var(--a)}
+.panel{background:#29282ee6;border-top:1px solid #45424d}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#facts>:last-child:nth-child(odd){grid-column:1/-1}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:8px;align-content:start}.box b{color:var(--a)}.box.hot{border-color:var(--a)}
+.lead{margin:18px 0 16px}.gap{margin-top:clamp(36px,5vw,56px)}
+.sayings{font:24px/1.35 "Goudy Bookletter 1911",Georgia,serif;margin:0;display:grid;gap:8px}
+#asks{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:q}#asks li{background:var(--card);border-left:4px solid var(--a);border-radius:0 10px 10px 0;padding:14px 18px;font-size:19px}
+.kin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}.kin img{max-width:150px}.kin h3{color:var(--c)}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px clamp(28px,5vw,64px);margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 48px;gap:10px;align-items:center;min-height:34px;line-height:1.2}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.row u{display:block;height:14px;border-radius:7px;background:#403e47;overflow:hidden}.row u i{display:block;height:100%;border-radius:7px;transform-origin:left;animation:grow 1s both cubic-bezier(.2,.8,.2,1)}.row.on{font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#words dt{font-weight:700;margin-top:16px}#words dd{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#all details{border-top:1px solid var(--line)}#all summary{display:flex;gap:14px;align-items:center;color:var(--ink)}#all summary img{width:52px;height:52px;flex:none}#all summary small{display:block;color:var(--soft);font-weight:400;font-size:16px}
+#all .txt{display:grid;gap:12px;padding:6px 0 22px 66px}#all .two .mini{align-items:start}
+summary{cursor:pointer;color:var(--act);font-weight:700;padding:10px 0;min-height:44px}
+@media(max-width:680px){#res .top,.two,.rows{grid-template-columns:minmax(0,1fr)}.kin{grid-template-columns:minmax(0,1fr)}.kin .box{grid-template-columns:96px minmax(0,1fr)}.kin img{grid-row:span 4}#all .txt{padding-left:0}#res #seal{order:-1;max-width:340px}#patron{grid-template-columns:minmax(0,1fr)}#patron>img{width:140px}#patron dl{grid-template-columns:minmax(0,1fr);gap:0}#patron dd{margin-bottom:8px}}
+</style>
+<section id="res" hidden>
+  <div class="band"><div class="in top">
+    <div class="txt rise">
+      <p id="for"></p>
+      <h1 id="t-res" tabindex="-1"></h1>
+      <p><span class="chip" id="st"></span><span id="kin"></span></p>
+      <p id="read"></p>
+      <blockquote><span id="quote"></span><footer id="by"></footer></blockquote>
+      <div class="acts" style="margin:0"><button class="main" id="copy">Copy as image</button><button id="copytxt">Copy as text</button></div>
+      <p id="said" role="status" class="small"></p>
+    </div>
+    <div id="seal"><div id="halo"></div><svg id="wheel" viewBox="0 0 200 200" aria-hidden="true"></svg><img class="main" id="art" alt="" width="640" height="640"><img class="sub" id="art2" alt="" width="640" height="640"></div>
+  </div></div>
+  <div class="band panel"><div class="in">
+    <h2 id="pick"></h2><p id="pickhelp"></p>
+    <div class="box hot" id="patron"></div>
+    <h3 class="gap" style="margin-top:28px" id="nextt"></h3><div class="two" id="next2" style="margin-top:12px"></div>
+    <div class="box hot" id="dm" style="margin-top:16px" hidden></div>
+    <div class="gap"><h2>What to know before you play</h2></div>
+    <div class="box hot lead"><h3>What you believe</h3><p id="believe" style="max-width:none"></p></div>
+    <div class="two" id="facts"></div>
+    <div class="two gap">
+      <div class="box"><h3 id="holdt"></h3><p id="hold"></p></div>
+      <div class="box"><h3>Paths that come naturally</h3><p id="cls"></p><p class="small" style="color:var(--soft)">None of this is a rule. Faith is a story, not a statistic, and any class can keep any faith.</p></div>
+      <div class="box"><h3>Things you might say</h3><p class="sayings" id="say"></p></div>
+      <div class="box"><h3>What you carry</h3><p id="carry"></p></div>
+    </div>
+    <div class="gap"><h2>Questions to bring your character to life</h2><ol id="asks"></ol></div>
+    <div class="two gap"><div class="box" id="culbox"></div><div class="box" id="affbox"></div></div>
+    <div class="box hot" id="housebox" style="margin-top:16px" hidden></div>
+    <div class="gap"><h2>Faiths close to you</h2><p>If your first match does not feel right, start here. Many people in Aeterno also keep more than one: the Folk Offerings and the arch-wyrds sit happily beside almost anything.</p><div class="kin" id="subs"></div></div>
+    <div class="gap"><h2>All your matches</h2><p>The percentage shows how strongly your answers pointed to each faith. The Church is so large that it is listed by its two roads.</p><div class="rows" id="rows"></div></div>
+    <div class="gap" id="words" hidden><h2>In your own words</h2><dl></dl></div>
+    <details class="gap" id="every"><summary>Read about every faith</summary><div id="all"></div></details>
+    <div class="acts"><button class="main" id="copy2">Copy as image</button><button id="change">Change my answers</button><button id="again">Start over with new questions</button></div>
+  </div></div>
+</section>
+<style>
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:24px;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#121115cc}dialog h2{margin-bottom:10px}
+dialog img{border-radius:10px;border:1px solid var(--line);max-height:52vh;object-fit:contain;object-position:top;background:var(--bg);margin-top:16px}
+dialog a{display:inline-grid;place-items:center;min-height:48px;padding:12px 24px;border-radius:8px;background:var(--act);color:#1c2326;font-weight:700;text-decoration:none}
+</style>
+<dialog id="dlg" aria-labelledby="t-dlg"><h2 id="t-dlg">Your result as an image</h2><p id="shot" role="status"></p><img id="prev" alt="" hidden>
+<div class="acts"><a id="saveimg" hidden>Save image</a><button id="shareimg" hidden>Share</button><button id="closedlg">Close</button></div></dialog>
+</main>
+
+<script src="lore.js"></script>
+<script src="emblems.js"></script>
+<script src="questions.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

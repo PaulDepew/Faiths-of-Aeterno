@@ -1,0 +1,34 @@
+# Faiths of Aeterno
+
+A character quiz for players in the world of Aeterno. Fifteen questions suggest the faith a character would keep, then who answers inside it: one of the ten Paragons, an arch-wyrd, a Dragon Sage, an Imperial House of the Empire of Dawn, or a way of keeping the faith.
+
+It is a companion to [Aether Affinity](https://pauldepew.github.io/Aether-Affinity/) and [Suggested Culture](https://pauldepew.github.io/Suggested-Culture-Aeterno/). Players can enter an affinity and a culture. Both give a small push and add their own lore to the result.
+
+## Files
+- `index.html`: page layout and styling
+- `lore.js`: faiths (`L`), patrons, houses and ways (`P`), cultures (`CUL`) and Aether affinities (`AFF`)
+- `questions.js`: story questions (`Q`), narrowing rounds (`F`) and patron questions (`PQ`)
+- `emblems.js`: every emblem, drawn in code
+- `quiz.js`: scoring, the result page and the shareable image
+- `images/`: the twelve house crests, and the preview picture for shared links
+- `.nojekyll`: tells GitHub Pages to serve the files as they are
+
+## Hosting on GitHub Pages
+Open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
+
+## How scoring works
+1. **Nine story questions** (three groups of three, from a pool of 18). The best-fitting faith gets 3 points, others that fit get 1.5.
+2. **Three narrowing rounds** between the leading faiths, worth 3, 3 and 4. The last choice decides the faith.
+3. **Two patron questions** for that faith. The player's own pick decides.
+4. **One question** about how the character holds the faith.
+
+An affinity or a culture gives 3 points to its strongest faiths and 1.5 to its lighter ones, about as much as one story answer each. They lean the patron choice too: an affinity always offers its matching Dragon Sage or Imperial House.
+
+The Church of the Reverent Mother has two entries, duty (`hearth`) and passion (`heart`), so it comes up about twice as often as any other faith.
+
+## Editing safely
+- Every story question must use all 15 faith keys exactly once across its answers.
+- In each group of three questions, every faith must be a best fit exactly once. That keeps the quiz fair.
+- Every narrowing question needs one line for each faith.
+- Every patron question must place each patron of that faith in exactly one answer.
+- Leave GM-only secrets out of `lore.js`. Anyone can read it.
