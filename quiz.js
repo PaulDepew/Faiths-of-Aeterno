@@ -125,7 +125,7 @@ function affinity(k,p){
 // People with a tie to the Empire of Dawn also learn which Imperial House is nearest to them.
 function house(k,p){
   if(k=='order'||(cul!='empire'&&k!='sages'))return null;
-  const h=k=='sages'?p.slice(2):aff; if(!P['h_'+h])return cul=='empire'?{title:'Your Imperial House',body:['You grew up in the Empire, so one of its eleven Imperial Houses has a claim on you. Each carries one element of the Aether. Add your affinity to see which house matches it, or choose the one you like best from the list under the Divine Order below.']}:null;
+  const h=k=='sages'?p.slice(2):aff; if(!P['h_'+h])return cul=='empire'?{title:'Your Imperial House',body:['You grew up in the Empire, so one of its eleven Imperial Houses has a claim on you. Each carries one element of the Aether. Add your affinity to see which house matches it, or choose the one you like best from the Divine Order’s entry.']}:null;
   const e=P['h_'+h];
   return {id:'h_'+h,title:h=='lumen'?'The Dragon Throne':`${e[1]}, ${e[2]}`,body:[k=='sages'?`In the Empire of Dawn, ${h=='lumen'?`light belongs to the Throne itself, because it was ${P[p][1]}\u2019s`:`this is the house that ${P[p][1]} is said to have blessed`}.${cul=='empire'?' It has the first claim on you.':' If your story ever leads there, this is the gate to knock on.'}`:`${AFF[aff].n} is ${h=='lumen'?'the element of the Throne':'the element of this house'}, so it has the first claim on you, whatever you pray to in secret.`,`${e[3]}. ${e[4]} ${e[5]}`]};
 }
@@ -151,7 +151,7 @@ function result(){
   $('pick').textContent=`${e.pick}: ${z[1]}`; $('pickhelp').textContent=PICKHELP[k]||PICKHELP.way;
   $('patron').innerHTML=`<img src="${art(p)}" alt="" width="640" height="640"><div class="b"><div><h3 style="font-size:30px">${z[1]}</h3><p class="t">${cap(z[2])}</p></div><p>${z[5]}</p><dl>${labels(p).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p class="small" style="color:var(--soft)">${z[7]}</p></div>`;
   $('nextt').textContent=ONLY[k]?'Also close to you':'Other ways to keep it';
-  $('next2').innerHTML=run.map(x=>`<div class="box mini" style="display:flex"><img src="${art(x)}" alt=""><p><b>${P[x][1]}</b>, ${P[x][2]}. ${P[x][3]}.</p></div>`).join('');
+  $('next2').innerHTML=run.map(x=>`<a class="box mini" href="${journey.at('faith',k,x)}" style="display:flex"><img src="${art(x)}" alt=""><p><b>${P[x][1]}</b>, ${P[x][2]}. ${P[x][3]}. <span class="go">Read more</span></p></a>`).join('');
   $('dm').hidden=!nt; $('dm').innerHTML=nt?`<b>Talk to your DM</b><p>${nt}</p>`:'';
   $('believe').textContent=e.believe; $('facts').innerHTML=facts(e).map(([t,x])=>`<div class="box"><h3>${t}</h3><p>${x}</p></div>`).join('');
   $('holdt').textContent=`How you hold it: ${hold[1]}`; $('hold').textContent=hold[2]; $('cls').textContent=e.cls; $('say').innerHTML=e.say.map(x=>`<span>${x}</span>`).join('');
@@ -160,14 +160,14 @@ function result(){
   box('culbox',cu||{title:'Who are your people?',body:[`Faith looks different from one people to the next. <a href="${OUT.culture}">Take the culture quiz</a>, then choose \u201cChange my answers\u201d and press Back to add your culture here.`]});
   box('affbox',af||{title:'Do you know your Aether affinity?',body:[`Everyone in Aeterno leans toward one element. <a href="${OUT.aether}">Take the Aether Affinity quiz</a>, then add it here the same way.`]});
   box('housebox',ho);
-  $('subs').innerHTML=subs.map(x=>{const l=lead(x);return `<div class="box" style="--c:${L[x].g}"><img src="${art(x)}" alt="" width="320" height="320"><h3>${L[x].n}</h3><p>${firsts(x)}</p><p class="small" style="color:var(--soft)">${STAND[L[x].st][0]}. ${r.pct(x)}% match.${l?` You might look first at ${low(P[l][1])}.`:''}</p></div>`}).join('');
-  $('rows').innerHTML=r.order.map((x,i)=>`<div class="row${i<4?' on':''}"><span>${L[x].s}</span><u><i style="width:${r.pct(x)}%;background:${L[x].g};animation-delay:${.2+i*.05}s"></i></u><span>${r.pct(x)}%</span></div>`).join('');
+  $('subs').innerHTML=subs.map(x=>{const l=lead(x);return `<a class="box" href="${journey.at('faith',x)}" style="--c:${L[x].g}"><img src="${art(x)}" alt="" width="320" height="320"><h3>${L[x].n}</h3><p>${firsts(x)}</p><p class="small" style="color:var(--soft)">${STAND[L[x].st][0]}. ${r.pct(x)}% match.${l?` You might look first at ${low(P[l][1])}.`:''}</p><p class="go">Read the full entry</p></a>`}).join('');
+  $('rows').innerHTML=r.order.map((x,i)=>`<a href="${journey.at('faith',x)}" class="row${i<4?' on':''}"><span>${L[x].s}</span><u><i style="width:${r.pct(x)}%;background:${L[x].g};animation-delay:${.2+i*.05}s"></i></u><span>${r.pct(x)}%</span></a>`).join('');
   const w=Object.keys(notes).map(Number).filter(i=>i<N&&notes[i]?.trim()).sort((a,b)=>a-b); last.w=w;
   $('words').hidden=!w.length; $('words').querySelector('dl').innerHTML=w.map(i=>`<dt>${esc(title(i))}</dt><dd>${esc(notes[i].trim())}</dd>`).join('');
+  journey.finish('faith',k,Object.fromEntries(K.map(x=>[x,r.pct(x)])));
   journey.put({faith:k,patron:p,hold:ans[N-1]},fresh); if(w.length)journey.put({words:{faith:w.map(i=>[title(i),notes[i].trim()])}},fresh); fresh=false;
   $('said').textContent=''; show('res'); save();
 }
-$('all').innerHTML=K.filter(k=>k!='heart').map(k=>{const e=L[k];return `<details><summary><img src="${art(k)}" alt="" loading="lazy" width="52" height="52"><span>${e.n}<small>${STAND[e.st][0]}. ${k=='hearth'?'The faith of the Kingdom':cap(e.t)}</small></span></summary><div class="txt"><p>${e.hist}</p><p>${e.believe}</p><p><b>${e.rite[0]}.</b> ${e.rite[1]}</p><p><b>How others see it.</b> ${e.seen}</p><p><b>What it gives you.</b> ${k=='hearth'?`By duty: ${BLESS.hearth.name}. ${BLESS.hearth.text} By passion: ${BLESS.heart.name}. ${BLESS.heart.text}`:`${BLESS[k].name}. ${BLESS[k].text}`} (Once per Long Rest.)</p>${e.note?`<p><b>Talk to your DM.</b> ${e.note}</p>`:''}<div class="two">${SUB[k].map(p=>`<div class="mini"><img src="${art(p)}" alt="" loading="lazy" width="64" height="64"><p><b>${P[p][1]}</b>, ${P[p][2]}. ${P[p][3]}. ${P[p][5]}</p></div>`).join('')}</div></div></details>`}).join('');
 $('copytxt').onclick=async()=>{
   const {r,k,e,p,z,st,hold,who,subs,run,cu,af,ho,ps,asks,nt,w}=last, part=b=>b?['',b.title,...b.body]:[];
   const txt=[`${who?who+': ':''}${e.n}`,`${cap(e.t)}. ${st[0]} in the Kingdom.`,'',e.r,'',`${e.pick}: ${ps}`,z[5],...labels(p).map(([a,b])=>`${a}: ${b}`),`Also close: ${run.map(x=>P[x][1]).join(', ')}`,'',`What you believe: ${e.believe}`,'',...facts(e).map(([a,b])=>`${a}. ${b}`),'',`How you hold it: ${hold[1]}. ${hold[2]}`,'','What your faith gives you:',...gifts(k).map(([a,b])=>`${a}. ${b}`),BLESSRULE,'',`Things you might say: ${e.say.join(' ')}`,'',`Paths that come naturally: ${e.cls} ${z[7]}`,'','Questions to bring your character to life:',...asks.map(x=>'- '+x),...part(cu),...part(af),...part(ho),...(nt?['',`Talk to your DM: ${nt}`]:[]),'',`Close to: ${subs.map(x=>`${L[x].n} (${r.pct(x)}%)`).join(', ')}`,...(w.length?['','In my own words:',...w.map(i=>`${title(i)}\n${notes[i].trim()}`)]:[])].join('\n');
