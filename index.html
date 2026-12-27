@@ -169,6 +169,7 @@ summary{cursor:pointer;color:var(--act);font-weight:700;padding:10px 0;min-heigh
       <blockquote><span id="quote"></span><footer id="by"></footer></blockquote>
       <div class="acts" style="margin:0"><button class="main" id="copy">Copy as image</button><button id="copytxt">Copy as text</button></div>
       <p id="said" role="status" class="small"></p>
+      <div data-journey-next></div>
     </div>
     <div id="seal"><div id="halo"></div><svg id="wheel" viewBox="0 0 200 200" aria-hidden="true"></svg><img class="main" id="art" alt="" width="640" height="640"><img class="sub" id="art2" alt="" width="640" height="640"></div>
   </div></div>
@@ -191,6 +192,7 @@ summary{cursor:pointer;color:var(--act);font-weight:700;padding:10px 0;min-heigh
     <div class="box hot" id="housebox" style="margin-top:16px" hidden></div>
     <div class="gap"><h2>Faiths close to you</h2><p>If your first match does not feel right, start here. Many people in Aeterno also keep more than one: the Folk Offerings and the arch-wyrds sit happily beside almost anything.</p><div class="kin" id="subs"></div></div>
     <div class="gap"><h2>All your matches</h2><p>The percentage shows how strongly your answers pointed to each faith. The Church is so large that it is listed by its two roads.</p><div class="rows" id="rows"></div></div>
+    <div class="gap"><div data-journey-next></div></div>
     <div class="gap" id="words" hidden><h2>In your own words</h2><dl></dl></div>
     <details class="gap" id="every"><summary>Read about every faith</summary><div id="all"></div></details>
     <div class="acts"><button class="main" id="copy2">Copy as image</button><button id="change">Change my answers</button><button id="again">Start over with new questions</button></div>
@@ -206,6 +208,7 @@ dialog a{display:inline-grid;place-items:center;min-height:48px;padding:12px 24p
 <div class="acts"><a id="saveimg" hidden>Save image</a><button id="shareimg" hidden>Share</button><button id="closedlg">Close</button></div></dialog>
 </main>
 
+<script src="journey.js"></script>
 <script src="lore.js"></script>
 <script src="emblems.js"></script>
 <script src="questions.js"></script>

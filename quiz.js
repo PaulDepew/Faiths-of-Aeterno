@@ -3,7 +3,7 @@
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 9 story questions, 3 narrowing rounds, 2 patron questions, and one about how the faith is held.
 const G=Q.length/3, STORY=9, FIN=STORY+F.length, N=FIN+3, art=EMBLEM, church=k=>k=='hearth'||k=='heart';
-let ans=[], notes={}, at=-1, name='', aff='', cul='', set=null, seen=[];
+let ans=[], notes={}, at=-1, name='', aff='', cul='', fresh=false, set=null, seen=[];
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // The Church's two roads read as one name in a sentence.
 const named=o=>list([...new Set(Object.keys(o).map(x=>low(church(x)?L[x].n:L[x].s)))]);
@@ -164,6 +164,7 @@ function result(){
   $('rows').innerHTML=r.order.map((x,i)=>`<div class="row${i<4?' on':''}"><span>${L[x].s}</span><u><i style="width:${r.pct(x)}%;background:${L[x].g};animation-delay:${.2+i*.05}s"></i></u><span>${r.pct(x)}%</span></div>`).join('');
   const w=Object.keys(notes).map(Number).filter(i=>i<N&&notes[i]?.trim()).sort((a,b)=>a-b); last.w=w;
   $('words').hidden=!w.length; $('words').querySelector('dl').innerHTML=w.map(i=>`<dt>${esc(title(i))}</dt><dd>${esc(notes[i].trim())}</dd>`).join('');
+  journey.put({faith:k,patron:p,hold:ans[N-1]},fresh); if(w.length)journey.put({words:{faith:w.map(i=>[title(i),notes[i].trim()])}},fresh); fresh=false;
   $('said').textContent=''; show('res'); save();
 }
 $('all').innerHTML=K.filter(k=>k!='heart').map(k=>{const e=L[k];return `<details><summary><img src="${art(k)}" alt="" loading="lazy" width="52" height="52"><span>${e.n}<small>${STAND[e.st][0]}. ${k=='hearth'?'The faith of the Kingdom':cap(e.t)}</small></span></summary><div class="txt"><p>${e.hist}</p><p>${e.believe}</p><p><b>${e.rite[0]}.</b> ${e.rite[1]}</p><p><b>How others see it.</b> ${e.seen}</p><p><b>What it gives you.</b> ${k=='hearth'?`By duty: ${BLESS.hearth.name}. ${BLESS.hearth.text} By passion: ${BLESS.heart.name}. ${BLESS.heart.text}`:`${BLESS[k].name}. ${BLESS[k].text}`} (Once per Long Rest.)</p>${e.note?`<p><b>Talk to your DM.</b> ${e.note}</p>`:''}<div class="two">${SUB[k].map(p=>`<div class="mini"><img src="${art(p)}" alt="" loading="lazy" width="64" height="64"><p><b>${P[p][1]}</b>, ${P[p][2]}. ${P[p][3]}. ${P[p][5]}</p></div>`).join('')}</div></div></details>`}).join('');
@@ -263,16 +264,19 @@ $('shareimg').onclick=()=>navigator.share({files:[file]}).catch(()=>{});
 $('closedlg').onclick=()=>$('dlg').close(); $('dlg').onclick=x=>{if(x.target==$('dlg'))$('dlg').close()};
 
 // ---- Buttons and saving
-function go(){at<0?show('intro'):at>=N?result():ask()}
+// Before a quiz starts, take over whatever the other quizzes already know.
+function sync(){if(at>=0||ans.length)return;const c=journey.now;if(c.who&&document.activeElement!=$('who')){name=c.who;$('who').value=name}aff=c.aether||'';cul=c.people||'';$('aff').value=aff;$('cul').value=cul}
+journey.onChange(sync);
+function go(){sync();at<0?show('intro'):at>=N?result():ask()}
 const pickers={aff:[AFF,x=>`${x.n}, ${x.tag}`],cul:[CUL,x=>x.n]};
 for(const i in pickers){const[o,f]=pickers[i];$(i).innerHTML='<option value="">I do not know yet</option>'+Object.entries(o).map(([k,x])=>`<option value="${k}">${f(x)}</option>`).join('');
-  $(i).onchange=()=>{if(i=='aff')aff=$(i).value;else cul=$(i).value;ans.length=Math.min(ans.length,STORY);save()}} // everything after the story questions depends on these
+  $(i).onchange=()=>{if(i=='aff')aff=$(i).value;else cul=$(i).value;ans.length=Math.min(ans.length,STORY);save();journey.put({[i=='aff'?'aether':'people']:$(i).value})}} // everything after the story questions depends on these
 $('start').onclick=()=>{name=$('who').value;if(!set||!ans.length)set=deal();at=0;go()};
-$('who').oninput=()=>{name=$('who').value;save()};
+$('who').oninput=()=>{name=$('who').value;save();journey.put({who:name})};
 $('who').onkeydown=x=>{if(x.key=='Enter')$('start').click()};
 $('opts').onchange=x=>{const v=+x.target.value;if(ans[at]!==v){ans[at]=v;ans.length=at<STORY?Math.min(ans.length,Math.max(at+1,STORY)):at+1}$('need').textContent='';dis();save();kick(3)};
 $('note').oninput=()=>{notes[at]=$('note').value;save()};
-$('form').onsubmit=x=>{x.preventDefault();if(ans[at]==null){$('need').textContent='Choose the answer closest to yours to continue.';return}at++;at>=N?reveal():go()};
+$('form').onsubmit=x=>{x.preventDefault();if(ans[at]==null){$('need').textContent='Choose the answer closest to yours to continue.';return}at++;if(at>=N){fresh=true;reveal()}else go()};
 $('skip').onclick=result;
 $('back').onclick=()=>{at--;go()};
 $('change').onclick=()=>{at=0;go()};
@@ -302,5 +306,6 @@ function boot(d){
   go();
 }
 const hot=window.claude?.hot; hot?.snapshot?.(state);
-hot?.ready?hot.ready(boot):boot(hot?.data);
+const begin=d=>{boot(d);journey.mount('faith')};
+hot?.ready?hot.ready(begin):begin(hot?.data);
 }
