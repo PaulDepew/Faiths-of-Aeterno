@@ -142,7 +142,7 @@ blockquote{margin:0;padding-left:16px;border-left:3px solid var(--a);font:22px/1
 .mini{display:flex;gap:14px;align-items:center}.mini img{width:64px;height:64px;flex:none}.mini p{line-height:1.35}
 #asks li b{color:var(--a)}
 .panel{background:#29282ee6;border-top:1px solid #45424d}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#facts>:last-child:nth-child(odd){grid-column:1/-1}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#gifts{margin-top:16px}.wide,#facts>:last-child:nth-child(odd),#gifts>:last-child{grid-column:1/-1}
 .box{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:8px;align-content:start}.box b{color:var(--a)}.box.hot{border-color:var(--a)}
 .lead{margin:18px 0 16px}.gap{margin-top:clamp(36px,5vw,56px)}
 .sayings{font:24px/1.35 "Goudy Bookletter 1911",Georgia,serif;margin:0;display:grid;gap:8px}
@@ -183,9 +183,9 @@ summary{cursor:pointer;color:var(--act);font-weight:700;padding:10px 0;min-heigh
     <div class="two gap">
       <div class="box"><h3 id="holdt"></h3><p id="hold"></p></div>
       <div class="box"><h3>Paths that come naturally</h3><p id="cls"></p><p class="small" style="color:var(--soft)">None of this is a rule. Faith is a story, not a statistic, and any class can keep any faith.</p></div>
-      <div class="box"><h3>Things you might say</h3><p class="sayings" id="say"></p></div>
-      <div class="box"><h3>What you carry</h3><p id="carry"></p></div>
+      <div class="box wide"><h3>Things you might say</h3><p class="sayings" id="say"></p></div>
     </div>
+    <div class="gap"><h2>What your faith gives you</h2><p id="rule"></p><div class="two" id="gifts"></div></div>
     <div class="gap"><h2>Questions to bring your character to life</h2><ol id="asks"></ol></div>
     <div class="two gap"><div class="box" id="culbox"></div><div class="box" id="affbox"></div></div>
     <div class="box hot" id="housebox" style="margin-top:16px" hidden></div>

@@ -26,6 +26,14 @@ An affinity or a culture gives 3 points to its strongest faiths and 1.5 to its l
 
 The Church of the Reverent Mother has two entries, duty (`hearth`) and passion (`heart`), so it comes up about twice as often as any other faith.
 
+## Faith gifts
+`BLESS` in `lore.js` holds what each faith grants. Every faith gets the same three things, so they stay balanced:
+- **Keepsake**: an item that also works as a Holy Symbol.
+- **Welcome**: how fellow believers help, with no numbers attached.
+- **Blessing**: one small effect, once per Long Rest. None repeats a culture gift or an Aether Affinity perk.
+
+The Grimmhaus Automations module holds a copy of these. If you change them here, change them there too.
+
 ## Editing safely
 - Every story question must use all 15 faith keys exactly once across its answers.
 - In each group of three questions, every faith must be a best fit exactly once. That keeps the quiz fair.

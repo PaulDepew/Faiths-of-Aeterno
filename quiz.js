@@ -130,6 +130,8 @@ function house(k,p){
   return {id:'h_'+h,title:h=='lumen'?'The Dragon Throne':`${e[1]}, ${e[2]}`,body:[k=='sages'?`In the Empire of Dawn, ${h=='lumen'?`light belongs to the Throne itself, because it was ${P[p][1]}\u2019s`:`this is the house that ${P[p][1]} is said to have blessed`}.${cul=='empire'?' It has the first claim on you.':' If your story ever leads there, this is the gate to knock on.'}`:`${AFF[aff].n} is ${h=='lumen'?'the element of the Throne':'the element of this house'}, so it has the first claim on you, whatever you pray to in secret.`,`${e[3]}. ${e[4]} ${e[5]}`]};
 }
 const facts=e=>[[`What you do: ${e.rite[0]}`,e.rite[1]],['Where it comes from',e.hist],['How people know you',e.sign],['The law, and what others think',`${STAND[e.st][2]} ${e.seen}`],['Threads to other faiths',e.tie]];
+// What a faith gives: [heading, main line, detail]
+const gifts=k=>{const b=BLESS[k];return [[`Keepsake: ${b.keep}`,`${L[k].carry} It works as a Holy Symbol, if your class uses one.`],['Welcome',b.welcome],[`Once per Long Rest: ${b.name}`,b.text]]};
 const lead=k=>{const p=[...SUB[k]].sort((x,y)=>base(k,y,aff,cul)-base(k,x,aff,cul))[0];return base(k,p,aff,cul)>(church(k)?2:0)?p:null};
 const firsts=k=>L[k].r.split('. ').slice(0,2).join('. ')+'.';
 const box=(id,b)=>{const x=$(id);x.hidden=!b;if(b)x.innerHTML=(b.id?`<div class="mini"><img src="${art(b.id)}" alt=""><h3>${b.title}</h3></div>`:`<h3${b.g?` style="color:${b.g}"`:''}>${b.title}</h3>`)+b.body.map(x=>`<p style="max-width:none">${x}</p>`).join('')};
@@ -152,7 +154,8 @@ function result(){
   $('next2').innerHTML=run.map(x=>`<div class="box mini" style="display:flex"><img src="${art(x)}" alt=""><p><b>${P[x][1]}</b>, ${P[x][2]}. ${P[x][3]}.</p></div>`).join('');
   $('dm').hidden=!nt; $('dm').innerHTML=nt?`<b>Talk to your DM</b><p>${nt}</p>`:'';
   $('believe').textContent=e.believe; $('facts').innerHTML=facts(e).map(([t,x])=>`<div class="box"><h3>${t}</h3><p>${x}</p></div>`).join('');
-  $('holdt').textContent=`How you hold it: ${hold[1]}`; $('hold').textContent=hold[2]; $('cls').textContent=e.cls; $('carry').textContent=e.carry; $('say').innerHTML=e.say.map(x=>`<span>${x}</span>`).join('');
+  $('holdt').textContent=`How you hold it: ${hold[1]}`; $('hold').textContent=hold[2]; $('cls').textContent=e.cls; $('say').innerHTML=e.say.map(x=>`<span>${x}</span>`).join('');
+  $('gifts').innerHTML=gifts(k).map(([t,x],i)=>`<div class="box${i==2?' hot':''}"><h3>${t}</h3><p style="max-width:none">${x}</p></div>`).join(''); $('rule').textContent=BLESSRULE;
   $('asks').innerHTML=asks.map(x=>`<li>${x}</li>`).join('');
   box('culbox',cu||{title:'Who are your people?',body:[`Faith looks different from one people to the next. <a href="${OUT.culture}">Take the culture quiz</a>, then choose \u201cChange my answers\u201d and press Back to add your culture here.`]});
   box('affbox',af||{title:'Do you know your Aether affinity?',body:[`Everyone in Aeterno leans toward one element. <a href="${OUT.aether}">Take the Aether Affinity quiz</a>, then add it here the same way.`]});
@@ -163,10 +166,10 @@ function result(){
   $('words').hidden=!w.length; $('words').querySelector('dl').innerHTML=w.map(i=>`<dt>${esc(title(i))}</dt><dd>${esc(notes[i].trim())}</dd>`).join('');
   $('said').textContent=''; show('res'); save();
 }
-$('all').innerHTML=K.filter(k=>k!='heart').map(k=>{const e=L[k];return `<details><summary><img src="${art(k)}" alt="" loading="lazy" width="52" height="52"><span>${e.n}<small>${STAND[e.st][0]}. ${k=='hearth'?'The faith of the Kingdom':cap(e.t)}</small></span></summary><div class="txt"><p>${e.hist}</p><p>${e.believe}</p><p><b>${e.rite[0]}.</b> ${e.rite[1]}</p><p><b>How others see it.</b> ${e.seen}</p>${e.note?`<p><b>Talk to your DM.</b> ${e.note}</p>`:''}<div class="two">${SUB[k].map(p=>`<div class="mini"><img src="${art(p)}" alt="" loading="lazy" width="64" height="64"><p><b>${P[p][1]}</b>, ${P[p][2]}. ${P[p][3]}. ${P[p][5]}</p></div>`).join('')}</div></div></details>`}).join('');
+$('all').innerHTML=K.filter(k=>k!='heart').map(k=>{const e=L[k];return `<details><summary><img src="${art(k)}" alt="" loading="lazy" width="52" height="52"><span>${e.n}<small>${STAND[e.st][0]}. ${k=='hearth'?'The faith of the Kingdom':cap(e.t)}</small></span></summary><div class="txt"><p>${e.hist}</p><p>${e.believe}</p><p><b>${e.rite[0]}.</b> ${e.rite[1]}</p><p><b>How others see it.</b> ${e.seen}</p><p><b>What it gives you.</b> ${k=='hearth'?`By duty: ${BLESS.hearth.name}. ${BLESS.hearth.text} By passion: ${BLESS.heart.name}. ${BLESS.heart.text}`:`${BLESS[k].name}. ${BLESS[k].text}`} (Once per Long Rest.)</p>${e.note?`<p><b>Talk to your DM.</b> ${e.note}</p>`:''}<div class="two">${SUB[k].map(p=>`<div class="mini"><img src="${art(p)}" alt="" loading="lazy" width="64" height="64"><p><b>${P[p][1]}</b>, ${P[p][2]}. ${P[p][3]}. ${P[p][5]}</p></div>`).join('')}</div></div></details>`}).join('');
 $('copytxt').onclick=async()=>{
   const {r,k,e,p,z,st,hold,who,subs,run,cu,af,ho,ps,asks,nt,w}=last, part=b=>b?['',b.title,...b.body]:[];
-  const txt=[`${who?who+': ':''}${e.n}`,`${cap(e.t)}. ${st[0]} in the Kingdom.`,'',e.r,'',`${e.pick}: ${ps}`,z[5],...labels(p).map(([a,b])=>`${a}: ${b}`),`Also close: ${run.map(x=>P[x][1]).join(', ')}`,'',`What you believe: ${e.believe}`,'',...facts(e).map(([a,b])=>`${a}. ${b}`),'',`How you hold it: ${hold[1]}. ${hold[2]}`,`What you carry: ${e.carry}`,`Things you might say: ${e.say.join(' ')}`,'',`Paths that come naturally: ${e.cls} ${z[7]}`,'','Questions to bring your character to life:',...asks.map(x=>'- '+x),...part(cu),...part(af),...part(ho),...(nt?['',`Talk to your DM: ${nt}`]:[]),'',`Close to: ${subs.map(x=>`${L[x].n} (${r.pct(x)}%)`).join(', ')}`,...(w.length?['','In my own words:',...w.map(i=>`${title(i)}\n${notes[i].trim()}`)]:[])].join('\n');
+  const txt=[`${who?who+': ':''}${e.n}`,`${cap(e.t)}. ${st[0]} in the Kingdom.`,'',e.r,'',`${e.pick}: ${ps}`,z[5],...labels(p).map(([a,b])=>`${a}: ${b}`),`Also close: ${run.map(x=>P[x][1]).join(', ')}`,'',`What you believe: ${e.believe}`,'',...facts(e).map(([a,b])=>`${a}. ${b}`),'',`How you hold it: ${hold[1]}. ${hold[2]}`,'','What your faith gives you:',...gifts(k).map(([a,b])=>`${a}. ${b}`),BLESSRULE,'',`Things you might say: ${e.say.join(' ')}`,'',`Paths that come naturally: ${e.cls} ${z[7]}`,'','Questions to bring your character to life:',...asks.map(x=>'- '+x),...part(cu),...part(af),...part(ho),...(nt?['',`Talk to your DM: ${nt}`]:[]),'',`Close to: ${subs.map(x=>`${L[x].n} (${r.pct(x)}%)`).join(', ')}`,...(w.length?['','In my own words:',...w.map(i=>`${title(i)}\n${notes[i].trim()}`)]:[])].join('\n');
   try{await navigator.clipboard.writeText(txt);$('said').textContent='Text copied. Paste it into a message to your DM.'}
   catch{$('said').textContent='Your browser blocked copying. Select the text on this page, or take a screenshot.'}
 };
@@ -212,8 +215,10 @@ function paint(x,H,pic){
   if(nt)y=boxes(y+16,[['Talk to your DM',[[nt]],e.g]]);
   y=head('What to know before you play',M,y+30)+14;
   y=boxes(y,[['What you believe',[[e.believe]],e.g]]);
-  const f=[...facts(e).map(([t,b])=>[t,[[b]]]),[`How you hold it: ${hold[1]}`,[[hold[2]]]],['Paths that come naturally',[[e.cls],['None of this is a rule.',`19px ${BODY}`,27,SOFT]]],['Things you might say, and what you carry',[...e.say.map(s=>[s,`24px ${HEAD}`,33,e.g]),[e.carry]]]];
+  const f=[...facts(e).map(([t,b])=>[t,[[b]]]),[`How you hold it: ${hold[1]}`,[[hold[2]]]],['Paths that come naturally',[[e.cls],['None of this is a rule.',`19px ${BODY}`,27,SOFT]]],['Things you might say',e.say.map(s=>[s,`24px ${HEAD}`,33,e.g])]];
   for(let i=0;i<f.length;i+=2)y=boxes(y,f.slice(i,i+2));
+  y=head('What your faith gives you',M,y+26)+14;
+  const gf=gifts(k).map(([t,b],i)=>[t,[[b]],i==2?e.g:0]);y=boxes(y,gf.slice(0,2));y=boxes(y,[gf[2]]);y=text(BLESSRULE,M,y-4,FULL,`19px ${BODY}`,27,SOFT);
   y=head('Questions to bring your character to life',M,y+26)+12;
   for(const q of asks){const y0=y;y=text(q,M+20,y+4,FULL-20,`23px ${BODY}`,33)+4;x.fillStyle=e.g;x.fillRect(M,y0,4,y-y0);y+=12}
   const own=[cu,af].filter(Boolean).map(block); if(own.length)y=boxes(y+20,own);

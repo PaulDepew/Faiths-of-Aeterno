@@ -207,6 +207,28 @@ dread:{n:'The Dread Host',s:'The Dread Host',t:'what the Church calls the Advers
 };
 const K=Object.keys(L);
 
+// ---- Faith gifts. Every faith gives the same three things, so they stay balanced with each other, with the
+// culture gifts and with the Aether affinities: a keepsake, a welcome, and one small blessing, once per Long Rest.
+// No blessing repeats a culture gift or an affinity perk.
+const BLESS={
+hearth:{keep:'Pressed White Rose',welcome:'Any temple of the Church gives you and your companions a plain meal and a dry place to sleep.',name:'She Sees You',text:'As a Reaction, when an ally you can see within 30 feet of you is about to make a saving throw, you give that ally 1d4 to add to it.'},
+heart:{keep:'Red Prayer Ribbon',welcome:'Wherever there is a stage, a feast or a late-night chapel, somebody lets you in and shares the gossip.',name:'Burn Brightly',text:'When you hit a creature with an attack roll, you can add 1d4 to the damage roll. The extra damage is the same type as the attack\u2019s.'},
+hird:{keep:'Hirdtree Chip',welcome:'Any clan that keeps the Tree shares its fire with you, as long as you help to feed it.',name:'Deep Roots',text:'When you spend a Hit Point Die during a Short Rest, you can roll that die twice and use the higher number.'},
+accord:{keep:'Knotted Grass Band',welcome:'Broadfoot and Dova households trust you. They will pass a message from kitchen to kitchen for you.',name:'The Giver Eats Last',text:'As a Bonus Action, you touch another creature and give it some of your own strength. You lose Hit Points equal to your Proficiency Bonus, and the creature regains the same number. You must have more Hit Points than you give.'},
+mirage:{keep:'Humming Glass Shard',welcome:'Other keepers know you by how you answer a riddle. They will tell you which way is safe.',name:'Heat Haze',text:'As a Bonus Action, you become hard to read. For 10 minutes, creatures have Disadvantage on Wisdom (Insight) checks made against you.'},
+folk:{keep:'Pebble with a Face',welcome:'Country people treat you as one of their own. They will tell you which places they avoid, and why.',name:'The House Is Watching',text:'When you leave an offering before you sleep, the small spirits keep watch. If a creature that means you harm comes within 30 feet of you during that rest, you wake up.'},
+wyrd:{keep:'Wyrd Charm',welcome:'Shrine-keepers let you rest beside the shrine, and tell you what its spirit likes.',name:'Greet It First',text:'As a Magic action, you ask a beast or a wyrd within 30 feet of you one simple question. You understand its answer. It is not forced to reply, or to tell the truth.'},
+wave:{keep:'Vial of Seawater',welcome:'Old sailors and surface Gill will tell you what lies under the local water, and what to leave alone.',name:'The Tide Turns',text:'When you make an ability check, you can treat a roll of 9 or lower on the d20 as a 10. You must decide before you roll.'},
+order:{keep:'Folded Icon of the Empress',welcome:'You know the proper forms. Shrines of the Order shelter you, and an official of the Empire will at least read your petition.',name:'Everything in Its Place',text:'Right after you and your allies roll Initiative, you can swap your Initiative with one willing ally in the same combat.'},
+horizon:{keep:'Lucky Trinket',welcome:'Most crews will give you a berth to the next port, as long as you work and keep the rites.',name:'Fair Wind',text:'As a Bonus Action, you increase your Speed by 10 feet until the end of your turn.'},
+design:{keep:'Teacher\u2019s Gauge',welcome:'Other makers will lend you a workbench and tools for a day, if you credit them.',name:'I See What It Does',text:'After studying a device, a trap or a mechanism for 1 minute, you learn what it is meant to do. You do not learn how to stop it.'},
+sun:{keep:'Half a Sun and Moon',welcome:'Aelves and old star-touched families will let you pray beside them, and will hear you out.',name:'My Word on It',text:'When you make a D20 Test to keep a promise that you spoke aloud since your last Long Rest, you can add 1d4 to the roll.'},
+thorn:{keep:'Iron Thorn',welcome:'In most towns, somebody on the Path will hide you for one night and ask no questions.',name:'Coded Verse',text:'You hide a message of up to 10 words inside ordinary speech or writing. One creature of your choice that hears or reads it understands the message. Nobody else notices anything unusual.'},
+sages:{keep:'String of Twelve Beads',welcome:'Monasteries and storytellers give you a bed for the night, in return for a story they have not heard.',name:'A Lesson Learned',text:'When you fail an ability check, you can learn from it. You have Advantage on your next check with the same skill, tool or ability.'},
+dread:{keep:'Something You Should Have Burned',welcome:'In every large city, somebody knows the sign. They will hide you, and they will want something for it.',name:'A Whispered Answer',text:'You let the voice in for a moment. You take 1d4 Psychic damage, which cannot be reduced in any way, and you have Advantage on your next Intelligence check.'}
+};
+const BLESSRULE='These come on top of your background, your culture and your affinity. Your DM decides when a welcome makes sense, especially if your faith is outlawed there.';
+
 // ---- Patrons: the smaller choice inside each faith.
 // id: [faith, name, title, stands for, symbol or form, story, how you keep it, class hint, question, line used in the last choice]
 const P={
