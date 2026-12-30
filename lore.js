@@ -316,6 +316,38 @@ const SUB=Object.fromEntries(K.map(k=>[k,Object.keys(P).filter(p=>P[p][0]==k)]))
 // The two roads of the Church share all ten Paragons. Each road leans toward its own five.
 SUB.hearth=SUB.heart=[...SUB.hearth,...SUB.heart];
 
+// ---- Paintings of the arch-wyrds, the Dragon Sages, the Hirdtree and the Empress: what each shows, its width and its height.
+// Each has images/patrons/<key>.webp, and <key>-face.webp for small round places.
+const ART={
+herio:['A towering figure of bark and rags under a huge red-capped mushroom. A fawn sleeps in the hollow of his chest, and seedlings come up in every footprint behind him. A farmer has taken off his hat.',840,1260],
+hisui:['An immense serpent of green jade lies coiled in caverns beneath a mountain town. Cities and armies are carved in its scales, and three miners with a lantern stand no taller than its eye.',840,1260],
+hvit:['A colossal white bear made of driven snow roars over a hunched traveler with one small cooking fire. Inside its ribs of blue ice are a longship, a tower, a herd and a row of people.',840,1493],
+ingon:['A giant lion-headed king with a mane of golden, running beasts strides forward with his sword raised, trailing broken chains. The peoples of the plains watch him go by.',840,1260],
+koke:['A mountain of a man made of mossy boulders sits smiling with a bird\u2019s nest in his cupped hands. Four seasons lie on his shoulders and knees, a red shrine stands on his leg, and small stacked stones line the stream.',840,1260],
+koosh:['A vast eagle spreads wings made of hundreds of birds, golden in the sun on one side and dark with storm on the other. Lightning crowns its head. The shadow on the plain below is not the shadow of a bird.',1200,675],
+manma:['An enormous laughing frog in a harvest hat floats over a village on a cloud, smoking a pipe. There are rice terraces on his belly, and food drifts down on little parasols to a cheering crowd.',840,1260],
+otsu:['A masked fox spirit in trailing black robes holds up the moon in one hand. Strings of paper name tags hang from her arm, and stars shine in her violet tails.',840,1260],
+raythe:['A monstrous black wolf in a white mask stands among ruined arches with swords in its back. Gold runs from its eyes into the two bowls of a great scale. Two small figures wait between its legs, and there is a yellow bow on its paw.',840,1260],
+whims:['Seven dogs of every size and color race across the night sky in bright neckerchiefs. Below them the eighth, a great wolf made of stars, bends its head to a ragged child.',1200,675],
+hird:['A colossal twisted tree with worlds caught among its branches. One is blue and bright with cloud. One is cracked, and roots have been wound around it to hold it together.',840,1493],
+kudaa:['A great pale green stag with a smiling wooden mask for a face and living branches for antlers walks through flowers. Something golden shines in its chest, and an Aelf sleeps on its back.',840,968],
+s_adamas:['A bald monk in black robes sits in a garden of raked sand with his beads in his hands. Broken swords lie all around him, and a battering ram has split against his back. Two golems of violet crystal kneel behind him.',840,1260],
+s_aer:['A laughing minstrel in fluttering blue and red robes balances on a palace wall on one bare foot and writes on the wind with a feather. Below him a whole court chases its hats.',840,1260],
+s_lumen:['A tall golden-haired king in gold armor stands on a palace stair with rays of light behind him and a golden dragon coiled around the sun. The court bows, and shields its eyes.',840,1260],
+s_est:['A wild-haired artisan in a patchwork robe kneels at a low table and paints on the air. The crane he is painting has begun to fly away, and a general stands behind him, still waiting.',840,1260],
+s_gaea:['A dark-skinned woman with flowers in her hair sits with a sleeping child in her lap. Her green skirts have become a hillside with a stream, and roots pull a siege engine to pieces behind her.',840,1260],
+s_hydor:['A serene sage sits upon still water with a shell between his hands, and an army waits on either shore. His reflection in the lake is a dragon.',840,1260],
+s_interitus:['A withered old scholar in a rotting purple robe sits bowed in an overgrown ruin with mushrooms growing from his brow. He is touching the ground, where something green has come up.',840,1260],
+s_kryos:['A tall pale figure in robes of frost leans on a scythe of ice and holds up a single petal. Around him a garden party has stopped, with a cat in mid-leap and a cup in mid-fall.',840,1260],
+s_non:['A beautiful figure with floor-length hair, robed in emptiness and starlight, holds out a black sphere. A great bell beside them makes no sound, a tower fades away behind them, and three scholars sit listening.',840,1260],
+s_nox:['A smiling wanderer in a wide straw hat and a striped cloak leans on a bridge at dusk, tossing a coin. His shadow is a dragon, and a man behind him has just stepped in something.',840,1260],
+s_tempus:['A slender silver-haired warrior in dark armor stands in the rain in the middle of a battle with one finger raised. A single thread of lightning falls on the tip of one banner pole.',840,1260],
+s_pir:['A grinning showman with a mane of fire strikes a pose on a stage in a blazing red robe. Castles and horses pour from his pipe as smoke, the theater is burning, and the crowd is delighted.',840,1260],
+cyrene:['The young Empress sits in red and gold with a green gem in her hand. Her skirts fall in twelve colors, twelve dragons ride the clouds about her, and the whole court kneels in rows.',840,1493]
+};
+// Faiths that open on a painting and not on their emblem.
+const COVER={hird:'hird',sages:'cyrene',order:'cyrene'};
+
 // ---- How somebody holds a faith. The last question of the quiz.
 const HOLD=[
  ['Openly. I practice every day, and people know it.','The Devout','You keep your faith in plain sight, and it gives your days their shape. People know what to expect of you.','What would it take for you to miss a day?'],

@@ -18,7 +18,7 @@ ${text(C,'lore.js')}
 return {L,NAME,AFF,HOUSE,GIFT,tongues}})();
 const FAI=(()=>{
 ${text(F,'lore.js')}
-return {L,P,SUB,HOLD,CUL,AFF,BLESS,STAND}})();
+return {L,P,SUB,HOLD,CUL,AFF,BLESS,STAND,ART,COVER}})();
 const EMB=(()=>{
 ${text(F,'emblems.js')}
 return EMBLEM})();

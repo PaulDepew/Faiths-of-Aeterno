@@ -11,6 +11,7 @@ It is a companion to [Aether Affinity](https://pauldepew.github.io/Aether-Affini
 - `emblems.js`: every emblem, drawn in code
 - `quiz.js`: scoring, the result page and the shareable image
 - `images/`: the twelve house crests, and the preview picture for shared links
+- `images/patrons/`: the paintings of the arch-wyrds, the Dragon Sages, the Hirdtree and the Empress, each with a round `-face` version. `ART` in `lore.js` lists them with their descriptions, and all three quizzes use them. A patron without a painting keeps its emblem.
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 
 ## The journey through all three quizzes

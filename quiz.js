@@ -2,7 +2,7 @@
 {
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 9 story questions, 3 narrowing rounds, 2 patron questions, and one about how the faith is held.
-const G=Q.length/3, STORY=9, FIN=STORY+F.length, N=FIN+3, art=EMBLEM, church=k=>k=='hearth'||k=='heart';
+const G=Q.length/3, STORY=9, FIN=STORY+F.length, N=FIN+3, art=EMBLEM, face=p=>ART[p]?`images/patrons/${p}-face.webp`:art(p), church=k=>k=='hearth'||k=='heart';
 let ans=[], notes={}, at=-1, name='', aff='', cul='', fresh=false, set=null, seen=[];
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // The Church's two roads read as one name in a sentence.
@@ -60,7 +60,7 @@ const title=i=>i<STORY?Q[set.q[i]][0]:i<FIN?F[i-STORY].v[set.f[i-STORY]].q:i==N-
 const wall=(id,big)=>{$(id).innerHTML=K.map((k,i)=>`<i data-k="${k}" style="--i:${i};--c:${L[k].g}"><b style="background-image:url('${art(k)}')"></b></i>`).join('')+`<div class="big" style="--c:${L[big].g}"><img src="${art(big)}" class="on" alt=""><img alt=""><span>${L[big].n}</span></div>`};
 function feature(id,k,pic=k,text=L[k].n){
   const w=$(id), b=w.querySelector('.big'), [x,y]=b.querySelectorAll('img'), on=x.classList.contains('on')?x:y, off=on==x?y:x;
-  off.src=art(pic); off.classList.add('on'); on.classList.remove('on'); b.querySelector('span').textContent=text; b.style.setProperty('--c',L[k].g);
+  off.src=face(pic); off.classList.add('on'); on.classList.remove('on'); b.querySelector('span').textContent=text; b.style.setProperty('--c',L[k].g);
   w.querySelectorAll('i.lit').forEach(i=>i.classList.remove('lit')); w.querySelector(`[data-k=${k}]`).classList.add('lit');
 }
 const start=mix(K.filter(k=>k!='heart')); wall('faces',start[0]); $('faces').querySelector(`[data-k=${start[0]}]`).classList.add('lit');
@@ -147,11 +147,12 @@ function result(){
   $('for').textContent=who?`What ${who} believes`:'What your character believes';
   $('t-res').textContent=e.n; $('st').textContent=st[0]+' in the Kingdom'; $('st').style.setProperty('--c',st[1]); $('kin').textContent=cap(e.t);
   $('read').textContent=e.r; $('quote').textContent=`\u201c${e.q[0]}\u201d`; $('by').textContent=cap(e.q[1]);
-  $('art').src=art(k); $('art').alt=`Emblem of ${low(e.n)}`; $('art2').src=art(p); $('art2').alt=`Emblem of ${low(z[1])}`; 
+  $('art').src=art(k); $('art').alt=`Emblem of ${low(e.n)}`; $('art2').src=face(p); $('art2').alt=ART[p]?`Portrait of ${low(z[1])}`:`Emblem of ${low(z[1])}`; 
   $('pick').textContent=`${e.pick}: ${z[1]}`; $('pickhelp').textContent=PICKHELP[k]||PICKHELP.way;
-  $('patron').innerHTML=`<img src="${art(p)}" alt="" width="640" height="640"><div class="b"><div><h3 style="font-size:30px">${z[1]}</h3><p class="t">${cap(z[2])}</p></div><p>${z[5]}</p><dl>${labels(p).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p class="small" style="color:var(--soft)">${z[7]}</p></div>`;
+  const pc=ART[p]; $('patron').className=`box hot${pc?pc[1]>pc[2]*1.2?' wide':' tall':''}`;
+  $('patron').innerHTML=`${pc?`<img class="pic" src="images/patrons/${p}.webp" alt="${esc(pc[0])}" width="${pc[1]}" height="${pc[2]}">`:`<img src="${art(p)}" alt="" width="640" height="640">`}<div class="b"><div><h3 style="font-size:30px">${z[1]}</h3><p class="t">${cap(z[2])}</p></div><p>${z[5]}</p><dl>${labels(p).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p class="small" style="color:var(--soft)">${z[7]}</p></div>`;
   $('nextt').textContent=ONLY[k]?'Also close to you':'Other ways to keep it';
-  $('next2').innerHTML=run.map(x=>`<a class="box mini" href="${journey.at('faith',k,x)}" style="display:flex"><img src="${art(x)}" alt=""><p><b>${P[x][1]}</b>, ${P[x][2]}. ${P[x][3]}. <span class="go">Read more</span></p></a>`).join('');
+  $('next2').innerHTML=run.map(x=>`<a class="box mini" href="${journey.at('faith',k,x)}" style="display:flex"><img src="${face(x)}" alt=""><p><b>${P[x][1]}</b>, ${P[x][2]}. ${P[x][3]}. <span class="go">Read more</span></p></a>`).join('');
   $('dm').hidden=!nt; $('dm').innerHTML=nt?`<b>Talk to your DM</b><p>${nt}</p>`:'';
   $('believe').textContent=e.believe; $('facts').innerHTML=facts(e).map(([t,x])=>`<div class="box"><h3>${t}</h3><p>${x}</p></div>`).join('');
   $('holdt').textContent=`How you hold it: ${hold[1]}`; $('hold').textContent=hold[2]; $('cls').textContent=e.cls; $('say').innerHTML=e.say.map(x=>`<span>${x}</span>`).join('');
@@ -210,8 +211,8 @@ function paint(x,H,pic){
   y=Math.max(y,70+CW+36)+44;
   x.fillStyle='rgba(41,40,46,.9)';x.fillRect(0,y,W,H-y);x.fillStyle='#45424d';x.fillRect(0,y,W,2);
   y=head(`${e.pick}: ${z[1]}`,M,y+44)+14;
-  {const X=M+216,wd=FULL-240,go=Y=>{Y=text(cap(z[2]),X,Y+22,wd,`700 24px ${BODY}`,34,e.g);Y=text(z[5],X,Y+4,wd,`23px ${BODY}`,33)+6;for(const[a,b]of labels(p))Y=text(`${a}: ${b}`,X,Y+2,wd,`21px ${BODY}`,30);return text(z[7],X,Y+6,wd,`19px ${BODY}`,27,SOFT)+18};
-   x.globalAlpha=0;const h=Math.max(go(y)-y,208);x.globalAlpha=1;frame(M,y,FULL,h,14,'#2c2b31',e.g);go(y);seal(p,M+24,y+24,166);y+=h+14}
+  {const pw=pic.ART?300:166,ph=pic.ART?300*pic.ART.naturalHeight/pic.ART.naturalWidth:166,X=M+50+pw,wd=FULL-74-pw,go=Y=>{Y=text(cap(z[2]),X,Y+22,wd,`700 24px ${BODY}`,34,e.g);Y=text(z[5],X,Y+4,wd,`23px ${BODY}`,33)+6;for(const[a,b]of labels(p))Y=text(`${a}: ${b}`,X,Y+2,wd,`21px ${BODY}`,30);return text(z[7],X,Y+6,wd,`19px ${BODY}`,27,SOFT)+18};
+   x.globalAlpha=0;const h=Math.max(go(y)-y,ph+42);x.globalAlpha=1;frame(M,y,FULL,h,14,'#2c2b31',e.g);go(y);if(pic.ART){x.save();path(M+24,y+21,pw,ph,10);x.clip();x.drawImage(pic.ART,M+24,y+21,pw,ph);x.restore()}else seal(p,M+24,y+24,166);y+=h+14}
   y=text(`Also close to you: ${run.map(q=>`${P[q][1]} (${P[q][3].toLowerCase()})`).join('; ')}.`,M,y,FULL,`21px ${BODY}`,30,SOFT);
   if(nt)y=boxes(y+16,[['Talk to your DM',[[nt]],e.g]]);
   y=head('What to know before you play',M,y+30)+14;
@@ -236,8 +237,8 @@ function paint(x,H,pic){
 }
 const pull=async src=>{const i=new Image();i.src=src;await i.decode();return i};
 async function picture(){
-  const need={[last.p]:last.p}; [last.k,...last.subs].forEach(q=>need['F_'+q]=q);
-  const pic=Object.fromEntries(await Promise.all(Object.entries(need).map(async([a,b])=>[a,await pull(art(b))])));
+  const need={[last.p]:last.p,...(ART[last.p]?{ART:last.p}:{})}; [last.k,...last.subs].forEach(q=>need['F_'+q]=q);
+  const pic=Object.fromEntries(await Promise.all(Object.entries(need).map(async([a,b])=>[a,await pull(b==last.p&&ART[b]&&a=='ART'?`images/patrons/${b}.webp`:face(b))])));
   await Promise.all([`64px ${HEAD}`,`25px ${BODY}`,`700 25px ${BODY}`].map(f=>document.fonts?.load(f).catch(()=>{})));
   const c=document.createElement('canvas'),x=c.getContext('2d'); c.width=c.height=1;
   const H=Math.ceil(paint(x,6000,pic)), z=Math.min(1.5,Math.sqrt(15e6/(1200*H)));
