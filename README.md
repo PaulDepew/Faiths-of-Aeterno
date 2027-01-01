@@ -19,6 +19,7 @@ It is a companion to [Aether Affinity](https://pauldepew.github.io/Aether-Affini
 - The bar at the top shows what the player has so far. The character is saved in their browser and shared by all three sites.
 - Each result nudges the next quiz: 3 points for a strong tie, 1.5 for a lighter one, in every direction.
 - When all three are known, from the quizzes or chosen from a list, **Character** opens one combined report: how the three fit together, everything for the character sheet, lore, questions and notes. It can be copied as an image, as text or as a link.
+- **Travel the Map** sends the finished character to the living 3D map at [lostamongpines.com](https://lostamongpines.com/), which dresses them to match and lets them walk its roads. The character travels in the link, because the map is at another address. Notes are never in it.
 - `journey.js` does all of this and is the same file in every site. It is generated, so do not edit it. After changing lore, gifts or emblems in any site, run `node tools/build-journey.mjs` in the Faiths-of-Aeterno repository, with the three repositories side by side in folders named `aether-affinity`, `suggested-culture-aeterno` and `faiths-of-aeterno`. Then upload all three.
 
 ### The encyclopedia
